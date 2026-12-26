@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plain Words Checker — Hindi, Marathi, Hinglish, English plain-language checker</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.5;background:#0a0f1e;color:#f7f7f2}
+textarea{background:#131a30;color:#f7f7f2;border:1px solid #2a3555;border-radius:12px;padding:14px;width:100%;box-sizing:border-box;min-height:180px;font-size:1rem}
+button{background:#0f766e;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px}
+pre{white-space:pre-wrap;background:#131a30;padding:16px;border-radius:12px}
+:focus-visible{outline:3px solid #e8750a} .stamp{font-size:1.6rem;font-weight:800;color:#e8750a}</style></head><body>
+<h1 id="t"></h1><p id="sub"></p>
+<div><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="mr">मराठी</button></div>
+<textarea id="input" aria-label="Text to check"></textarea>
+<div><button id="btn-check"></button><button id="btn-sample"></button></div>
+<p class="stamp" id="stamp" aria-live="polite"></p><pre id="out"></pre><p id="note"></p>
+<script type="module">
+import {analyze, reportMarkdown} from "./src/core.mjs";
+import {STRINGS} from "./src/i18n.mjs";
+const SAMPLE = `Dosto, aaj hum ek bahut simple baat samjhenge. Paisa bachana mushkil nahi hai. Pehle apna kharcha likho. Phir dekho paisa kahan jata hai. Chhoti chhoti cheezon par dhyan do. Har hafte thoda sa paisa alag rakho. Ye aadat dheere dheere badi banegi. Aapko koi bada risk lene ki zarurat nahi hai. Bas roz thoda sa seekho aur aage badho.`;
+let lang = "en"; const $ = id => document.getElementById(id);
+function render(){ const s = STRINGS[lang];
+  $("t").textContent = s.title; $("sub").textContent = s.sub;
+  $("input").placeholder = s.placeholder; $("btn-check").textContent = s.check;
+  $("btn-sample").textContent = s.sample; $("note").textContent = s.note; }
+function check(){ const r = analyze($("input").value);
+  $("stamp").textContent = r.score === null ? STRINGS[lang].tooShort : `${r.verdict} · ${r.score}/100`;
+  $("out").textContent = reportMarkdown(r); }
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; render(); });
+$("btn-check").onclick = check;
+$("btn-sample").onclick = () => { $("input").value = SAMPLE; check(); };
+$("input").value = SAMPLE; render(); check();
+</script></body></html>

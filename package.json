@@ -1,0 +1,12 @@
+{
+  "name": "plain-words-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Plain Words Checker — plain-language checker for Hindi, Marathi, Hinglish and English text: Devanagari-aware, code-mix aware, offline, EN/HI/MR.",
+  "exports": "./src/core.mjs",
+  "bin": { "plain-words-checker": "./src/cli.mjs" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["plain-language","readability","hindi","marathi","hinglish","devanagari","code-mixing","accessibility","local-first","dpdp"]
+}
